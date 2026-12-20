@@ -27,7 +27,7 @@ jobs:
 
       - name: Compile kernel
         run: |
-          make -j$(nproc) O=out ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- zImage
+          make -j$(nproc) O=out ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- KCFLAGS="-w" zImage
 
       - name: Upload zImage artifact
         uses: actions/upload-artifact@v4
