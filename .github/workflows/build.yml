@@ -16,8 +16,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex git \
-            libssl-dev libncurses5-dev lzop python-is-python3 zip \
+            libssl-dev libncurses5-dev lzop python-is-python3 2to3 zip \
             gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf
+
+      - name: Convert python2 scripts to python3
+        run: |
+          2to3 -w scripts/gcc-wrapper.py
 
       - name: Configure kernel (odin)
         run: |
