@@ -21,6 +21,7 @@ jobs:
 
       - name: Configure kernel (odin)
         run: |
+          mkdir -p out
           make O=out ARCH=arm fusion3_odin_defconfig
 
       - name: Compile kernel
