@@ -1,0 +1,38 @@
+name: Build Sony Odin Kernel 3.4
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ '*' ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Kernel Source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libncurses5-dev lzop zip
+
+      - name: Clone ARM GCC 4.9 Toolchain
+        run: |
+          git clone --depth=1 https://github.com/KudProject/arm-linux-androideabi-4.9.git toolchain
+
+      - name: Compile zImage for odin
+        run: |
+          export ARCH=arm
+          export SUBARCH=arm
+          export CROSS_COMPILE=$(pwd)/toolchain/bin/arm-linux-androideabi-
+          make odin_defconfig || make fusion3_odin_defconfig || make lineageos_odin_defconfig
+          make -j$(nproc) zImage
+
+      - name: Upload zImage Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: odin-zImage
+          path: arch/arm/boot/zImage
